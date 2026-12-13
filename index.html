@@ -6,79 +6,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>좀비고 트친소</title>
 <meta name="theme-color" content="#ffb8d2">
-
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;padding:20px;background:#080808;color:#f5f5f5;font-family:"Malgun Gothic",sans-serif}
-header{text-align:center;padding:40px 20px;border-bottom:1px solid #333;margin-bottom:25px}
-header h1{font-size:36px;letter-spacing:-2px;margin:0 0 12px}
-header p{color:#999;font-size:14px}
+header{text-align:center;padding:35px 15px;border-bottom:1px solid #333;margin-bottom:22px}
+header h1{font-size:35px;letter-spacing:-2px;margin:0 0 10px}
+header p{color:#999;font-size:13px}
 .container{max-width:850px;margin:auto}
-.menu{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:25px}
-.menu a{text-decoration:none;color:#ddd;border:1px solid #444;padding:11px 15px;border-radius:7px;font-size:13px}
+.online{display:inline-flex;align-items:center;gap:7px;background:#151515;border:1px solid #333;border-radius:30px;padding:9px 16px;margin-top:10px;font-size:13px;color:#ddd}
+.online-dot{width:8px;height:8px;border-radius:50%;background:#65df8b;box-shadow:0 0 8px #65df8b}
+.menu{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-bottom:23px}
+.menu a{color:#ddd;text-decoration:none;border:1px solid #444;padding:10px 13px;border-radius:7px;font-size:13px}
 .menu a:hover{background:white;color:black}
-.box,.post,.request-card,.room-card,.notification-card{background:#151515;border:1px solid #303030;padding:20px;border-radius:10px;margin-bottom:16px}
-h2{font-size:19px;color:#fff;margin-top:0}
+.box,.post,.request-card,.room-card,.notification-card{background:#151515;border:1px solid #303030;padding:19px;border-radius:10px;margin-bottom:15px}
+h2{font-size:19px;margin-top:0}
 h3{font-size:16px}
-input,textarea{width:100%;padding:13px;margin:7px 0;background:#0b0b0b;color:white;border:1px solid #444;border-radius:6px;font-family:inherit;font-size:14px}
+input,textarea{width:100%;padding:12px;margin:7px 0;background:#0b0b0b;color:white;border:1px solid #444;border-radius:6px;font-family:inherit;font-size:14px}
 input:focus,textarea:focus{outline:none;border-color:white}
-textarea{min-height:110px;resize:vertical}
-button{background:white;color:black;padding:10px 16px;border:none;border-radius:5px;font-weight:bold;cursor:pointer;margin:4px}
+textarea{min-height:105px;resize:vertical}
+button{background:white;color:black;padding:10px 15px;border:0;border-radius:5px;font-weight:bold;cursor:pointer;margin:4px}
 button:hover{background:#ccc}
 button:disabled{opacity:.5;cursor:not-allowed}
+.notice{text-align:center;padding:20px;background:#151515;border:1px solid #333;border-radius:8px;color:#bbb;line-height:1.8;margin-bottom:17px}
+#status{text-align:center;color:#aaa;font-size:13px;margin-bottom:12px}
 .post p{white-space:pre-wrap;line-height:1.7;color:#ddd}
-.post-name{color:white;font-size:15px}
 .post-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.post-time{font-size:12px;color:#888;white-space:nowrap}
-.post-actions{margin-top:12px;padding-bottom:12px;border-bottom:1px solid #333}
+.post-name{font-size:15px}
+.post-time{font-size:12px;color:#888}
+.post-actions{margin:12px 0;padding-bottom:12px;border-bottom:1px solid #333}
 .chat-request-button{background:#e9c5f4;color:#211526}
 .chat-request-button:hover{background:#d8a9e8}
 .comment{background:#202020;border:1px solid #383838;padding:12px;margin-top:10px;border-radius:6px}
 .comment p{font-size:14px}
 .reply{margin:10px 0 0 15px;border-left:2px solid #aaa;padding:8px 12px;color:#bbb;font-size:13px}
-.notice{text-align:center;padding:22px;background:#151515;border:1px solid #333;border-radius:8px;color:#bbb;line-height:1.8;margin-bottom:18px}
 .room-card{cursor:pointer}
-.room-card:hover{border-color:#aaa;background:#1d1d1d}
-.room-card:focus-visible{outline:2px solid white;outline-offset:3px}
-.room-card h3{margin:0 0 12px}
-.room-card p{color:#bbb;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-#status{text-align:center;color:#aaa;font-size:13px;margin-bottom:15px}
+.room-card:hover{border-color:#aaa}
+.room-card h3{margin:0 0 10px}
+.room-card p{color:#bbb}
 .request-card p{color:#aaa;font-size:13px}
-.chat-window{background:#101010;border:1px solid #333;border-radius:10px;padding:15px;margin-top:15px}
+.notification-card{cursor:pointer}
+.notification-card.unread{border-color:#c5a2d1;background:#211b25}
+.notification-card p{font-size:13px;color:#ccc}
+.notification-time{font-size:11px;color:#888;margin-top:7px}
+.unread-label{color:#e2b5ef!important}
+#notificationToast{position:sticky;top:10px;z-index:10;background:#28202a;border-color:#a98bb2;color:white;text-align:center;padding:13px}
+.random-result{border:1px solid #777;background:#101010;padding:20px;border-radius:10px;margin-top:15px}
+.random-result p{white-space:pre-wrap;line-height:1.7;color:#ccc}
+.search-area{margin:15px 0}
+.search-info{display:flex;justify-content:space-between;align-items:center;color:#aaa;font-size:13px}
+#searchCount{color:#e9c5f4}
+.chat-window{background:#101010;border:1px solid #333;border-radius:10px;padding:12px;margin-top:15px}
 .chat-messages{height:350px;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:12px}
 .message{max-width:80%;padding:11px 14px;border-radius:12px;background:#292929;align-self:flex-start;overflow-wrap:anywhere}
 .message.mine{background:#eee;color:#111;align-self:flex-end}
 .message-name{font-size:11px;opacity:.7;margin-bottom:5px}
 .message-content{white-space:pre-wrap;line-height:1.5;font-size:14px}
 .message-time{font-size:10px;opacity:.6;text-align:right;margin-top:5px}
-.chat-form{display:flex;gap:6px;align-items:center}
+.chat-form{display:flex;gap:6px}
 .chat-form input{flex:1;min-width:0}
 .chat-form button{flex-shrink:0}
-.notification-card{cursor:pointer;position:relative}
-.notification-card:hover{border-color:#aaa}
-.notification-card.unread{border-color:#c5a2d1;background:#211b25}
-.notification-card p{margin:8px 0;color:#ccc;font-size:13px}
-.notification-time{font-size:11px;color:#888}
-.unread-label{font-size:11px;color:#e2b5ef}
-#notificationToast{position:sticky;top:10px;z-index:10;background:#28202a;border-color:#a98bb2;color:white;text-align:center;padding:15px}
-.random-result{border:1px solid #777;background:#101010;padding:22px;border-radius:10px;margin-top:15px}
-.random-result h3{font-size:22px;margin:0 0 15px}
-.random-result p{color:#ccc;white-space:pre-wrap;line-height:1.7}
-.badge{display:inline-block;background:#e9c5f4;color:#211526;border-radius:20px;padding:2px 7px;font-size:11px;margin-left:4px}
-.search-area{margin:18px 0 12px}
-.search-area input{margin:0}
-.search-info{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 2px 18px;color:#aaa;font-size:13px}
-.search-info button{margin:0}
-#searchCount{color:#e9c5f4}
+.badge{display:inline-block;background:#e9c5f4;color:#211526;border-radius:20px;padding:2px 7px;font-size:11px}
 footer{text-align:center;color:#666;font-size:12px;padding:35px 10px}
 @media(max-width:600px){
  body{padding:12px}
  header h1{font-size:28px}
- .box,.post,.request-card,.room-card,.notification-card{padding:15px}
+ .box,.post,.request-card,.room-card,.notification-card{padding:14px}
  .chat-messages{height:300px}
  .message{max-width:90%}
- .menu a{padding:9px 11px}
+ .menu a{padding:9px 10px}
 }
 </style>
 </head>
@@ -88,6 +84,10 @@ footer{text-align:center;color:#666;font-size:12px;padding:35px 10px}
 <h1>좀비고 트친소</h1>
 <p>ZOMBIE HIGH SCHOOL FRIENDS</p>
 <p>같이 덕질할 친구를 찾아보자.</p>
+<div class="online">
+<span class="online-dot"></span>
+<span id="onlineCount">온라인 인원 확인 중...</span>
+</div>
 </header>
 
 <div class="container">
@@ -99,20 +99,20 @@ footer{text-align:center;color:#666;font-size:12px;padding:35px 10px}
 <a href="#messages">쪽지함</a>
 </nav>
 
-<section class="notice">
+<div class="notice">
 <strong>WELCOME TO ZOMBIE HIGH SCHOOL</strong><br>
-좀비고를 좋아하는 사람들의 작은 커뮤니티.
-</section>
+좀비고를 좋아하는 사람들의 작은 커뮤니티!
+</div>
 
 <div id="status">서버에 연결하는 중...</div>
 <div id="notificationToast" class="notice" hidden></div>
 
 <section class="box" id="notifications">
 <h2>🔔 알림함 <span id="unreadCount" class="badge">0</span></h2>
-<p style="color:#999;font-size:13px">채팅 신청, 게시글 댓글, 답글 알림을 확인할 수 있어!</p>
+<p style="color:#999;font-size:13px">채팅 신청, 댓글, 답글 알림을 확인할 수 있어!</p>
 <button onclick="loadNotifications()">새로고침</button>
 <button onclick="markAllNotificationsRead()">모두 읽음</button>
-<div id="notificationList"><div class="notice">알림을 불러오는 중...</div></div>
+<div id="notificationList">불러오는 중...</div>
 </section>
 
 <section class="box" id="board">
@@ -122,21 +122,19 @@ footer{text-align:center;color:#666;font-size:12px;padding:35px 10px}
 <button id="writeButton" onclick="writePost()" disabled>글 작성하기</button>
 </section>
 
-<section class="search-area">
+<div class="search-area">
 <input id="postSearch" type="search" placeholder="🔎 게시글 내용 또는 닉네임 검색..." oninput="filterPosts()">
 <div class="search-info">
 <span id="searchCount">게시글을 불러오는 중...</span>
-<button type="button" onclick="clearPostSearch()">검색 초기화</button>
+<button onclick="clearPostSearch()">검색 초기화</button>
 </div>
-</section>
-
+</div>
 <div id="posts"></div>
 
 <section class="box" id="profile">
 <h2>내 프로필 만들기</h2>
-<p style="color:#999;font-size:13px">다른 좀비고 유저들에게 나를 소개해 보자!</p>
 <input id="profileName" placeholder="닉네임" maxlength="20">
-<textarea id="profileBio" placeholder="자기소개를 작성해 줘." maxlength="500"></textarea>
+<textarea id="profileBio" placeholder="자기소개" maxlength="500"></textarea>
 <input id="favoriteCharacter" placeholder="최애 캐릭터" maxlength="50">
 <input id="favoritePairing" placeholder="최애 CP / 조합" maxlength="50">
 <button id="saveProfileButton" onclick="saveProfile()" disabled>프로필 저장하기</button>
@@ -144,31 +142,29 @@ footer{text-align:center;color:#666;font-size:12px;padding:35px 10px}
 
 <section class="box" id="random">
 <h2>🎲 랜덤 트친 만나기</h2>
-<p style="color:#999;font-size:13px">버튼을 누르면 등록된 유저 중 랜덤으로 한 명을 뽑아!</p>
+<p style="color:#999;font-size:13px">등록된 유저 중 랜덤으로 한 명을 뽑아!</p>
 <button onclick="pickRandomFriend()">랜덤 트친 뽑기!</button>
 <div id="randomResult"></div>
 </section>
 
 <section class="box" id="messages">
 <h2>쪽지함</h2>
-<p style="color:#999;font-size:13px">받은 신청을 수락하면 1:1 대화방이 만들어져!</p>
 <button onclick="loadChatRequests()">신청 새로고침</button>
 <h3>받은 채팅 신청</h3>
-<div id="incomingRequests"><div class="notice">불러오는 중...</div></div>
+<div id="incomingRequests">불러오는 중...</div>
 <h3>보낸 채팅 신청</h3>
-<div id="outgoingRequests"><div class="notice">불러오는 중...</div></div>
-<hr style="border:0;border-top:1px solid #333;margin:30px 0">
+<div id="outgoingRequests">불러오는 중...</div>
+<hr style="border:0;border-top:1px solid #333;margin:25px 0">
 <h2>내 채팅방</h2>
 <button onclick="loadChatRooms()">채팅방 새로고침</button>
-<div id="chatRoomList"><div class="notice">채팅방을 불러오는 중...</div></div>
+<div id="chatRoomList">불러오는 중...</div>
 </section>
 
 <section class="box" id="chatSection" hidden>
 <button onclick="closeChat()">← 채팅방 목록</button>
-<h2 id="chatTitle" style="margin-top:20px">채팅</h2>
-<p style="color:#999;font-size:12px">메시지는 자동으로 새로고침돼.</p>
+<h2 id="chatTitle" style="margin-top:18px">채팅</h2>
 <div class="chat-window">
-<div class="chat-messages" id="chatMessages"><div class="notice">메시지를 불러오는 중...</div></div>
+<div class="chat-messages" id="chatMessages"></div>
 <div class="chat-form">
 <input id="messageInput" placeholder="메시지를 입력해 줘." maxlength="2000" onkeydown="if(event.key==='Enter')sendMessage()">
 <button id="sendMessageButton" onclick="sendMessage()">전송</button>
@@ -177,7 +173,10 @@ footer{text-align:center;color:#666;font-size:12px;padding:35px 10px}
 </section>
 </div>
 
-<footer>ZOMBIE HIGH SCHOOL FRIENDS<br>BLACK & WHITE COMMUNITY<br>개인정보(실명, 학교, 연락처, 주소)는 게시글에 올리지 마세요.</footer>
+<footer>
+ZOMBIE HIGH SCHOOL FRIENDS<br>
+개인정보(실명, 학교, 연락처, 주소)는 게시글이나 채팅에 올리지 마세요.
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -188,284 +187,301 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null;
 let postList=[];
 let currentRoom=null;
-let currentRoomPartner=null;
 let messageRefreshTimer=null;
 let notificationTimer=null;
-let isLoadingMessages=false;
+let presenceChannel=null;
 let notificationKnownIds=new Set();
 let notificationInitialized=false;
 let lastRandomId=null;
+let isLoadingMessages=false;
 
-function setStatus(message){
- document.getElementById("status").textContent=message;
+function setStatus(t){document.getElementById("status").textContent=t}
+function showToast(t){
+ const el=document.getElementById("notificationToast");
+ el.textContent=t;el.hidden=false;
+ setTimeout(()=>el.hidden=true,5000);
+}
+function formatTime(d){
+ return new Date(d).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
+}
+function formatRelativeTime(d){
+ const diff=Math.max(0,Date.now()-new Date(d).getTime());
+ const min=Math.floor(diff/60000),hr=Math.floor(min/60),day=Math.floor(hr/24);
+ if(diff<60000)return "방금 전";
+ if(min<60)return min+"분 전";
+ if(hr<24)return hr+"시간 전";
+ if(day<7)return day+"일 전";
+ return new Date(d).toLocaleDateString("ko-KR");
 }
 
-function showRequestNotice(message){
- const toast=document.getElementById("notificationToast");
- toast.textContent=message;
- toast.hidden=false;
- setTimeout(()=>toast.hidden=true,5000);
-}
+// ========================
+// 온라인 인원 표시
+// ========================
 
-function formatTime(date){
- return new Date(date).toLocaleString("ko-KR",{
-  month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"
+function startPresence(){
+ if(!currentUser)return;
+
+ if(presenceChannel){
+  db.removeChannel(presenceChannel);
+  presenceChannel=null;
+ }
+
+ presenceChannel=db.channel("zombie-high-school-online",{
+  config:{presence:{key:currentUser.id}}
+ });
+
+ presenceChannel
+ .on("presence",{event:"sync"},()=>{
+  const state=presenceChannel.presenceState();
+  const onlineUsers=Object.keys(state);
+  document.getElementById("onlineCount").textContent=
+   "현재 온라인 "+onlineUsers.length+"명";
+ })
+ .on("presence",{event:"join"},()=>{
+  const state=presenceChannel.presenceState();
+  document.getElementById("onlineCount").textContent=
+   "현재 온라인 "+Object.keys(state).length+"명";
+ })
+ .on("presence",{event:"leave"},()=>{
+  const state=presenceChannel.presenceState();
+  document.getElementById("onlineCount").textContent=
+   "현재 온라인 "+Object.keys(state).length+"명";
+ })
+ .subscribe(async status=>{
+  if(status==="SUBSCRIBED"){
+   await presenceChannel.track({
+    user_id:currentUser.id,
+    online_at:new Date().toISOString()
+   });
+  }else if(status==="CHANNEL_ERROR"||status==="TIMED_OUT"){
+   document.getElementById("onlineCount").textContent="온라인 연결 끊김";
+  }
  });
 }
 
-function formatRelativeTime(date){
- const past=new Date(date).getTime();
- if(!Number.isFinite(past))return "";
-
- const diff=Math.max(0,Date.now()-past);
- const seconds=Math.floor(diff/1000);
- const minutes=Math.floor(seconds/60);
- const hours=Math.floor(minutes/60);
- const days=Math.floor(hours/24);
-
- if(seconds<60)return "방금 전";
- if(minutes<60)return minutes+"분 전";
- if(hours<24)return hours+"시간 전";
- if(days<7)return days+"일 전";
-
- return new Date(date).toLocaleDateString("ko-KR",{
-  year:"numeric",month:"2-digit",day:"2-digit"
- });
-}
-
 // ========================
-// 알림함
-// ========================
-
-async function loadNotifications(){
- if(!currentUser)return;
-
- const area=document.getElementById("notificationList");
- area.textContent="알림을 불러오는 중...";
-
- try{
-  const {data:notifications,error}=await db.from("notifications")
-   .select("*").eq("user_id",currentUser.id)
-   .order("created_at",{ascending:false}).limit(50);
-
-  if(error)throw error;
-
-  const actorIds=[...new Set(notifications.map(n=>n.actor_id).filter(Boolean))];
-  const profileMap={};
-
-  if(actorIds.length){
-   const {data:profiles,error:profileError}=await db.from("profiles")
-    .select("id,username").in("id",actorIds);
-
-   if(profileError)throw profileError;
-   profiles.forEach(p=>profileMap[p.id]=p.username);
-  }
-
-  area.innerHTML="";
-
-  if(!notifications.length)area.textContent="아직 도착한 알림이 없어!";
-
-  notifications.forEach(notification=>{
-   const card=document.createElement("div");
-   card.className="notification-card";
-   if(!notification.is_read)card.classList.add("unread");
-
-   const actor=profileMap[notification.actor_id]||"알 수 없는 유저";
-   let message="새로운 알림이 도착했어.";
-
-   if(notification.type==="chat_request")message=actor+"님이 1:1 채팅을 신청했어!";
-   else if(notification.type==="comment")message=actor+"님이 네 게시글에 댓글을 남겼어.";
-   else if(notification.type==="reply")message=actor+"님이 네 댓글에 답글을 남겼어.";
-
-   const title=document.createElement("strong");
-   title.textContent=message;
-
-   const state=document.createElement("div");
-   state.className="notification-time";
-   state.textContent=formatTime(notification.created_at);
-
-   card.append(title,state);
-
-   if(!notification.is_read){
-    const unread=document.createElement("p");
-    unread.className="unread-label";
-    unread.textContent="● 읽지 않음";
-    card.append(unread);
-   }
-
-   card.addEventListener("click",()=>openNotification(notification));
-   area.append(card);
-  });
-
-  updateUnreadCount(notifications);
- }catch(error){
-  console.error(error);
-  area.textContent="알림을 불러오지 못했어: "+error.message;
- }
-}
-
-function updateUnreadCount(notifications){
- const count=notifications.filter(n=>!n.is_read).length;
- document.getElementById("unreadCount").textContent=count;
- document.getElementById("unreadBadge").textContent=count?"("+count+")":"";
-}
-
-async function markAllNotificationsRead(){
- if(!currentUser)return;
- try{
-  const {error}=await db.from("notifications").update({is_read:true})
-   .eq("user_id",currentUser.id).eq("is_read",false);
-  if(error)throw error;
-  await loadNotifications();
- }catch(error){
-  alert("읽음 처리 실패: "+error.message);
- }
-}
-
-async function openNotification(notification){
- try{
-  if(!notification.is_read){
-   const {error}=await db.from("notifications").update({is_read:true})
-    .eq("id",notification.id).eq("user_id",currentUser.id);
-   if(error)throw error;
-  }
-
-  await loadNotifications();
-
-  if(notification.type==="chat_request"){
-   await loadChatRequests();
-   document.getElementById("messages").hidden=false;
-   document.getElementById("chatSection").hidden=true;
-   document.getElementById("messages").scrollIntoView({behavior:"smooth"});
-  }else{
-   document.getElementById("board").scrollIntoView({behavior:"smooth"});
-   if(notification.post_id){
-    setTimeout(()=>{
-     const post=document.getElementById("post-"+notification.post_id);
-     if(post){
-      post.scrollIntoView({behavior:"smooth",block:"center"});
-      post.style.borderColor="#e2b5ef";
-      setTimeout(()=>post.style.borderColor="",2500);
-     }
-    },400);
-   }
-  }
- }catch(error){
-  console.error(error);
-  alert("알림을 열지 못했어: "+error.message);
- }
-}
-
-async function checkNewNotifications(){
- if(!currentUser)return;
-
- try{
-  const {data,error}=await db.from("notifications")
-   .select("id,type,actor_id,created_at")
-   .eq("user_id",currentUser.id)
-   .order("created_at",{ascending:false}).limit(50);
-
-  if(error)throw error;
-
-  if(!notificationInitialized){
-   data.forEach(n=>notificationKnownIds.add(n.id));
-   notificationInitialized=true;
-   return;
-  }
-
-  const newOnes=data.filter(n=>!notificationKnownIds.has(n.id));
-  data.forEach(n=>notificationKnownIds.add(n.id));
-
-  if(newOnes.length){
-   const newest=newOnes[0];
-   const {data:actor}=newest.actor_id
-    ?await db.from("profiles").select("username").eq("id",newest.actor_id).maybeSingle()
-    :{data:null};
-
-   const name=actor?.username||"누군가";
-   let message="새로운 알림이 도착했어!";
-
-   if(newest.type==="chat_request")message=name+"님이 채팅을 신청했어!";
-   if(newest.type==="comment")message=name+"님이 댓글을 남겼어!";
-   if(newest.type==="reply")message=name+"님이 답글을 남겼어!";
-
-   showRequestNotice(message);
-   await loadNotifications();
-   await loadChatRequests();
-  }
- }catch(error){
-  console.error("알림 확인 오류:",error);
- }
-}
-
-function startNotificationPolling(){
- if(notificationTimer)clearInterval(notificationTimer);
- loadNotifications();
- checkNewNotifications();
- notificationTimer=setInterval(checkNewNotifications,15000);
-}
-
-// ========================
-// 내 프로필
+// 프로필
 // ========================
 
 async function ensureProfile(){
- const {data,error}=await db.from("profiles")
-  .select("id").eq("id",currentUser.id).maybeSingle();
-
+ const {data,error}=await db.from("profiles").select("id")
+  .eq("id",currentUser.id).maybeSingle();
  if(error)throw error;
-
  if(!data){
-  const {error:insertError}=await db.from("profiles").insert({
+  const {error:e}=await db.from("profiles").insert({
    id:currentUser.id,
    username:"익명-"+currentUser.id.slice(0,5)
   });
-  if(insertError)throw insertError;
+  if(e)throw e;
  }
 }
 
 async function loadMyProfile(){
- const {data,error}=await db.from("profiles")
-  .select("*").eq("id",currentUser.id).single();
-
+ const {data,error}=await db.from("profiles").select("*")
+  .eq("id",currentUser.id).single();
  if(error)throw error;
-
- document.getElementById("profileName").value=data.username||"";
- document.getElementById("profileBio").value=data.bio||"";
- document.getElementById("favoriteCharacter").value=data.favorite_character||"";
- document.getElementById("favoritePairing").value=data.favorite_pairing||"";
+ profileName.value=data.username||"";
+ profileBio.value=data.bio||"";
+ favoriteCharacter.value=data.favorite_character||"";
+ favoritePairing.value=data.favorite_pairing||"";
 }
 
 async function saveProfile(){
- if(!currentUser)return;
-
- const username=document.getElementById("profileName").value.trim();
- const bio=document.getElementById("profileBio").value.trim();
- const favoriteCharacter=document.getElementById("favoriteCharacter").value.trim();
- const favoritePairing=document.getElementById("favoritePairing").value.trim();
-
- if(!username){alert("닉네임을 입력해 줘!");return;}
-
+ const username=profileName.value.trim();
+ if(!username){alert("닉네임을 입력해 줘!");return}
  try{
   const {error}=await db.from("profiles").update({
-   username,bio,
-   favorite_character:favoriteCharacter,
-   favorite_pairing:favoritePairing
+   username,
+   bio:profileBio.value.trim(),
+   favorite_character:favoriteCharacter.value.trim(),
+   favorite_pairing:favoritePairing.value.trim()
   }).eq("id",currentUser.id);
-
   if(error)throw error;
-
-  document.getElementById("nickname").value=username;
-  await loadMyProfile();
+  nickname.value=username;
   await loadPosts();
   await loadChatRequests();
   await loadChatRooms();
-
   alert("프로필 저장 완료!");
- }catch(error){
-  console.error(error);
-  alert("프로필 저장 실패: "+error.message);
+ }catch(e){alert("프로필 저장 실패: "+e.message)}
+}
+
+// ========================
+// 게시글
+// ========================
+
+async function loadPosts(){
+ const {data:posts,error}=await db.from("posts").select("*").order("created_at",{ascending:false});
+ if(error)throw error;
+
+ const {data:comments,error:ce}=await db.from("comments").select("*").order("created_at");
+ if(ce)throw ce;
+
+ const {data:replies,error:re}=await db.from("replies").select("*").order("created_at");
+ if(re)throw re;
+
+ const ids=[...new Set([
+  ...posts.map(x=>x.user_id),
+  ...comments.map(x=>x.user_id),
+  ...replies.map(x=>x.user_id)
+ ])];
+ const names={};
+ if(ids.length){
+  const {data:profiles,error:pe}=await db.from("profiles").select("id,username").in("id",ids);
+  if(pe)throw pe;
+  profiles.forEach(p=>names[p.id]=p.username);
  }
+
+ postList=posts.map(p=>({
+  ...p,
+  nickname:names[p.user_id]||"익명",
+  comments:comments.filter(c=>c.post_id===p.id).map(c=>({
+   ...c,
+   nickname:names[c.user_id]||"익명",
+   replies:replies.filter(r=>r.comment_id===c.id).map(r=>({
+    ...r,nickname:names[r.user_id]||"익명"
+   }))
+  }))
+ }));
+ filterPosts();
+}
+
+async function writePost(){
+ const content=document.getElementById("content").value.trim();
+ const name=nickname.value.trim();
+ if(!content){alert("내용을 입력해 줘!");return}
+ try{
+  if(name){
+   const {error:e}=await db.from("profiles").update({username:name}).eq("id",currentUser.id);
+   if(e)throw e;
+  }
+  const {error}=await db.from("posts").insert({user_id:currentUser.id,content});
+  if(error)throw error;
+  document.getElementById("content").value="";
+  await loadPosts();
+ }catch(e){alert("게시글 작성 실패: "+e.message)}
+}
+
+async function addComment(postId,inputId){
+ const content=document.getElementById(inputId).value.trim();
+ if(!content)return;
+ const {error}=await db.from("comments").insert({
+  post_id:postId,user_id:currentUser.id,content
+ });
+ if(error){alert("댓글 작성 실패: "+error.message);return}
+ await loadPosts();
+}
+
+async function addReply(commentId,inputId){
+ const content=document.getElementById(inputId).value.trim();
+ if(!content)return;
+ const {error}=await db.from("replies").insert({
+  comment_id:commentId,user_id:currentUser.id,content
+ });
+ if(error){alert("답글 작성 실패: "+error.message);return}
+ await loadPosts();
+}
+
+function filterPosts(){
+ const q=postSearch.value.trim().toLowerCase();
+ const filtered=postList.filter(p=>
+  (p.content||"").toLowerCase().includes(q)||
+  (p.nickname||"").toLowerCase().includes(q)
+ );
+ showPosts(filtered);
+ searchCount.textContent=q?"검색 결과 "+filtered.length+"개":"전체 게시글 "+postList.length+"개";
+}
+function clearPostSearch(){postSearch.value="";filterPosts()}
+
+function showPosts(items=postList){
+ const area=document.getElementById("posts");
+ area.innerHTML="";
+ if(!items.length){
+  area.textContent=postList.length?"검색 결과가 없어!":"아직 게시글이 없어.";
+  return;
+ }
+
+ items.forEach(post=>{
+  const card=document.createElement("div");
+  card.className="post";
+  card.id="post-"+post.id;
+
+  const head=document.createElement("div");
+  head.className="post-header";
+
+  const name=document.createElement("strong");
+  name.className="post-name";
+  name.textContent="익명 · "+post.nickname;
+
+  const time=document.createElement("span");
+  time.className="post-time";
+  time.textContent=formatRelativeTime(post.created_at);
+  time.title=formatTime(post.created_at);
+  head.append(name,time);
+
+  const text=document.createElement("p");
+  text.textContent=post.content;
+  card.append(head,text);
+
+  if(post.user_id!==currentUser.id){
+   const actions=document.createElement("div");
+   actions.className="post-actions";
+   const chat=document.createElement("button");
+   chat.className="chat-request-button";
+   chat.textContent="💬 작성자에게 대화 신청";
+   chat.onclick=()=>requestChatTo({id:post.user_id,username:post.nickname});
+   actions.append(chat);
+   card.append(actions);
+  }
+
+  const commentTitle=document.createElement("h4");
+  commentTitle.textContent="댓글";
+  card.append(commentTitle);
+
+  const ci=document.createElement("input");
+  ci.placeholder="댓글을 입력해 주세요.";
+  ci.maxLength=500;
+  const cb=document.createElement("button");
+  cb.textContent="댓글 작성";
+  cb.onclick=()=>addComment(post.id,ci.id);
+  ci.id="comment-"+post.id;
+  card.append(ci,cb);
+
+  post.comments.forEach(comment=>{
+   const box=document.createElement("div");
+   box.className="comment";
+   const p=document.createElement("p");
+   p.textContent="익명 · "+comment.nickname+": "+comment.content;
+   box.append(p);
+
+   const ri=document.createElement("input");
+   ri.placeholder="답글을 입력해 주세요.";
+   ri.maxLength=500;
+   ri.id="reply-"+comment.id;
+
+   const rb=document.createElement("button");
+   rb.textContent="답글 작성";
+   rb.onclick=()=>addReply(comment.id,ri.id);
+   box.append(ri,rb);
+
+   comment.replies.forEach(reply=>{
+    const r=document.createElement("div");
+    r.className="reply";
+    r.textContent="↳ 익명 · "+reply.nickname+": "+reply.content;
+    box.append(r);
+   });
+   card.append(box);
+  });
+  area.append(card);
+ });
+}
+
+function refreshPostTimes(){
+ document.querySelectorAll(".post").forEach(card=>{
+  const id=card.id.replace("post-","");
+  const post=postList.find(p=>String(p.id)===id);
+  const time=card.querySelector(".post-time");
+  if(post&&time)time.textContent=formatRelativeTime(post.created_at);
+ });
 }
 
 // ========================
@@ -474,60 +490,40 @@ async function saveProfile(){
 
 async function pickRandomFriend(){
  const area=document.getElementById("randomResult");
- area.innerHTML='<div class="notice">랜덤 트친을 찾는 중...</div>';
-
+ area.textContent="친구를 찾는 중...";
  try{
-  const {data:profiles,error}=await db.from("profiles")
+  const {data,error}=await db.from("profiles")
    .select("id,username,bio,favorite_character,favorite_pairing")
    .neq("id",currentUser.id);
-
   if(error)throw error;
+  if(!data.length){area.textContent="아직 뽑을 친구가 없어!";return}
 
-  if(!profiles||profiles.length===0){
-   area.textContent="아직 뽑을 수 있는 친구가 없어. 다른 유저가 프로필을 만들면 다시 시도해 줘!";
-   return;
+  let choices=data;
+  if(data.length>1&&lastRandomId){
+   const other=data.filter(p=>p.id!==lastRandomId);
+   if(other.length)choices=other;
   }
+  const p=choices[Math.floor(Math.random()*choices.length)];
+  lastRandomId=p.id;
 
-  let choices=profiles;
-  if(profiles.length>1&&lastRandomId){
-   const withoutLast=profiles.filter(p=>p.id!==lastRandomId);
-   if(withoutLast.length)choices=withoutLast;
-  }
-
-  const friend=choices[Math.floor(Math.random()*choices.length)];
-  lastRandomId=friend.id;
-
-  const card=document.createElement("div");
-  card.className="random-result";
-
-  const title=document.createElement("h3");
-  title.textContent="🎉 "+(friend.username||"익명");
-
-  const bio=document.createElement("p");
-  bio.textContent="자기소개\n"+(friend.bio||"아직 자기소개가 없어.");
-
-  const character=document.createElement("p");
-  character.textContent="최애 캐릭터\n"+(friend.favorite_character||"미등록");
-
-  const pairing=document.createElement("p");
-  pairing.textContent="최애 CP / 조합\n"+(friend.favorite_pairing||"미등록");
-
-  const requestButton=document.createElement("button");
-  requestButton.textContent="1:1 채팅 신청하기";
-  requestButton.onclick=()=>requestChatTo(friend);
-
-  const againButton=document.createElement("button");
-  againButton.textContent="다시 뽑기";
-  againButton.onclick=pickRandomFriend;
-
-  card.append(title,bio,character,pairing,requestButton,againButton);
+  const box=document.createElement("div");
+  box.className="random-result";
+  const h=document.createElement("h3");
+  h.textContent="🎉 "+p.username;
+  const info=document.createElement("p");
+  info.textContent="자기소개: "+(p.bio||"미등록")+
+   "\n최애 캐릭터: "+(p.favorite_character||"미등록")+
+   "\n최애 CP / 조합: "+(p.favorite_pairing||"미등록");
+  const b=document.createElement("button");
+  b.textContent="1:1 채팅 신청하기";
+  b.onclick=()=>requestChatTo(p);
+  const again=document.createElement("button");
+  again.textContent="다시 뽑기";
+  again.onclick=pickRandomFriend;
+  box.append(h,info,b,again);
   area.innerHTML="";
-  area.append(card);
-
- }catch(error){
-  console.error(error);
-  area.textContent="랜덤 트친을 찾지 못했어: "+error.message;
- }
+  area.append(box);
+ }catch(e){area.textContent="오류: "+e.message}
 }
 
 // ========================
@@ -535,672 +531,359 @@ async function pickRandomFriend(){
 // ========================
 
 async function requestChatTo(profile){
- if(!currentUser||!profile||profile.id===currentUser.id)return;
-
+ if(!profile||profile.id===currentUser.id)return;
  if(!confirm((profile.username||"이 유저")+"님에게 채팅을 신청할까?"))return;
-
  try{
   const {error}=await db.from("chat_requests").insert({
-   sender_id:currentUser.id,
-   recipient_id:profile.id,
-   status:"pending"
+   sender_id:currentUser.id,recipient_id:profile.id,status:"pending"
   });
-
   if(error)throw error;
-
   alert("채팅 신청을 보냈어!");
   await loadChatRequests();
-
- }catch(error){
-  console.error(error);
-  alert(error.code==="23505"
-   ?"이미 처리되지 않은 채팅 신청이 있어!"
-   :"채팅 신청 실패: "+error.message);
+ }catch(e){
+  alert(e.code==="23505"?"이미 처리되지 않은 신청이 있어!":"신청 실패: "+e.message);
  }
 }
 
 async function loadChatRequests(){
  if(!currentUser)return;
-
- const incomingArea=document.getElementById("incomingRequests");
- const outgoingArea=document.getElementById("outgoingRequests");
-
- incomingArea.textContent="불러오는 중...";
- outgoingArea.textContent="불러오는 중...";
-
+ const a=document.getElementById("incomingRequests");
+ const b=document.getElementById("outgoingRequests");
+ a.textContent="불러오는 중...";
+ b.textContent="불러오는 중...";
  try{
-  const {data:requests,error}=await db.from("chat_requests")
-   .select("*").order("created_at",{ascending:false});
-
+  const {data:requests,error}=await db.from("chat_requests").select("*").order("created_at",{ascending:false});
   if(error)throw error;
 
   const ids=[...new Set(requests.flatMap(r=>[r.sender_id,r.recipient_id]))];
-  const profileMap={};
-
+  const names={};
   if(ids.length){
-   const {data:profiles,error:profileError}=await db.from("profiles")
-    .select("id,username").in("id",ids);
-
-   if(profileError)throw profileError;
-   profiles.forEach(p=>profileMap[p.id]=p.username);
+   const {data:profiles,error:pe}=await db.from("profiles").select("id,username").in("id",ids);
+   if(pe)throw pe;
+   profiles.forEach(p=>names[p.id]=p.username);
   }
 
-  incomingArea.innerHTML="";
-  outgoingArea.innerHTML="";
-
+  a.innerHTML="";b.innerHTML="";
   const incoming=requests.filter(r=>r.recipient_id===currentUser.id);
   const outgoing=requests.filter(r=>r.sender_id===currentUser.id);
+  if(!incoming.length)a.textContent="받은 신청이 없어.";
+  if(!outgoing.length)b.textContent="보낸 신청이 없어.";
 
-  if(!incoming.length)incomingArea.textContent="받은 신청이 없어.";
-  if(!outgoing.length)outgoingArea.textContent="보낸 신청이 없어.";
-
-  incoming.forEach(request=>{
+  incoming.forEach(r=>{
    const card=document.createElement("div");
    card.className="request-card";
-
-   const name=document.createElement("strong");
-   name.textContent=profileMap[request.sender_id]||"알 수 없는 유저";
-
-   const status=document.createElement("p");
-   status.textContent=request.status==="pending"?"채팅 신청을 보냈어.":request.status==="accepted"?"수락한 신청이야.":"거절한 신청이야.";
-
-   card.append(name,status);
-
-   if(request.status==="pending"){
-    const accept=document.createElement("button");
-    accept.textContent="수락";
-    accept.onclick=()=>respondToChat(request.id,"accepted",request.sender_id);
-
-    const reject=document.createElement("button");
-    reject.textContent="거절";
-    reject.onclick=()=>respondToChat(request.id,"rejected",request.sender_id);
-
-    card.append(accept,reject);
+   const title=document.createElement("strong");
+   title.textContent=names[r.sender_id]||"알 수 없는 유저";
+   const state=document.createElement("p");
+   state.textContent=r.status==="pending"?"채팅 신청을 보냈어.":r.status==="accepted"?"수락한 신청이야.":"거절한 신청이야.";
+   card.append(title,state);
+   if(r.status==="pending"){
+    const yes=document.createElement("button");
+    yes.textContent="수락";
+    yes.onclick=()=>respondToChat(r.id,"accepted",r.sender_id);
+    const no=document.createElement("button");
+    no.textContent="거절";
+    no.onclick=()=>respondToChat(r.id,"rejected",r.sender_id);
+    card.append(yes,no);
    }
-
-   incomingArea.append(card);
+   a.append(card);
   });
 
-  outgoing.forEach(request=>{
+  outgoing.forEach(r=>{
    const card=document.createElement("div");
    card.className="request-card";
-
-   const name=document.createElement("strong");
-   name.textContent=profileMap[request.recipient_id]||"알 수 없는 유저";
-
-   const status=document.createElement("p");
-   status.textContent=request.status==="pending"?"상대방의 응답을 기다리는 중...":request.status==="accepted"?"상대방이 신청을 수락했어!":"상대방이 신청을 거절했어.";
-
-   card.append(name,status);
-   outgoingArea.append(card);
+   const title=document.createElement("strong");
+   title.textContent=names[r.recipient_id]||"알 수 없는 유저";
+   const state=document.createElement("p");
+   state.textContent=r.status==="pending"?"상대방의 응답을 기다리는 중...":r.status==="accepted"?"상대방이 수락했어!":"상대방이 거절했어.";
+   card.append(title,state);b.append(card);
   });
-
- }catch(error){
-  console.error(error);
-  incomingArea.textContent="받은 신청 오류: "+error.message;
-  outgoingArea.textContent="보낸 신청을 불러오지 못했어.";
+ }catch(e){
+  a.textContent="오류: "+e.message;
+  b.textContent="신청을 불러오지 못했어.";
  }
 }
 
-async function getOrCreateRoom(otherUserId){
- const firstId=currentUser.id;
- const secondId=otherUserId;
-
- const {data:existingRoom,error:findError}=await db.from("chat_rooms")
-  .select("*")
-  .or(`and(user1_id.eq.${firstId},user2_id.eq.${secondId}),and(user1_id.eq.${secondId},user2_id.eq.${firstId})`)
+async function getOrCreateRoom(otherId){
+ const me=currentUser.id;
+ const {data:existing,error}=await db.from("chat_rooms").select("*")
+  .or(`and(user1_id.eq.${me},user2_id.eq.${otherId}),and(user1_id.eq.${otherId},user2_id.eq.${me})`)
   .maybeSingle();
+ if(error)throw error;
+ if(existing)return existing;
 
- if(findError)throw findError;
- if(existingRoom)return existingRoom;
-
- const {data:newRoom,error:insertError}=await db.from("chat_rooms")
-  .insert({user1_id:firstId,user2_id:secondId})
-  .select().single();
-
- if(!insertError)return newRoom;
+ const {data:room,error:insertError}=await db.from("chat_rooms")
+  .insert({user1_id:me,user2_id:otherId}).select().single();
+ if(!insertError)return room;
 
  if(insertError.code==="23505"){
-  const {data:room,error:retryError}=await db.from("chat_rooms")
-   .select("*")
-   .or(`and(user1_id.eq.${firstId},user2_id.eq.${secondId}),and(user1_id.eq.${secondId},user2_id.eq.${firstId})`)
+  const {data:retry,error:e}=await db.from("chat_rooms").select("*")
+   .or(`and(user1_id.eq.${me},user2_id.eq.${otherId}),and(user1_id.eq.${otherId},user2_id.eq.${me})`)
    .single();
-
-  if(retryError)throw retryError;
-  return room;
+  if(e)throw e;
+  return retry;
  }
-
  throw insertError;
 }
 
-async function respondToChat(requestId,newStatus,otherUserId){
- if(!currentUser)return;
-
- const action=newStatus==="accepted"?"수락":"거절";
- if(!confirm("이 채팅 신청을 "+action+"할까?"))return;
-
+async function respondToChat(id,status,otherId){
+ if(!confirm(status==="accepted"?"채팅 신청을 수락할까?":"채팅 신청을 거절할까?"))return;
  try{
-  const {data,error}=await db.from("chat_requests")
-   .update({status:newStatus})
-   .eq("id",requestId)
-   .eq("recipient_id",currentUser.id)
-   .eq("status","pending")
-   .select();
-
+  const {data,error}=await db.from("chat_requests").update({status})
+   .eq("id",id).eq("recipient_id",currentUser.id).eq("status","pending").select();
   if(error)throw error;
-  if(!data||!data.length){
-   alert("신청이 이미 처리되었거나 권한이 없어.");
-   return;
-  }
-
-  if(newStatus==="accepted"){
-   await getOrCreateRoom(otherUserId);
+  if(!data.length){alert("이미 처리된 신청이야.");return}
+  if(status==="accepted"){
+   await getOrCreateRoom(otherId);
    alert("수락 완료! 채팅방이 만들어졌어.");
-  }else{
-   alert("채팅 신청을 거절했어.");
-  }
-
+  }else alert("신청을 거절했어.");
   await loadChatRequests();
   await loadChatRooms();
-
- }catch(error){
-  console.error(error);
-  alert("처리 실패: "+error.message);
- }
+ }catch(e){alert("처리 실패: "+e.message)}
 }
 
 // ========================
-// 채팅방
+// 채팅방 및 메시지
 // ========================
 
 async function loadChatRooms(){
- if(!currentUser)return;
-
  const area=document.getElementById("chatRoomList");
- area.textContent="채팅방을 불러오는 중...";
-
+ area.textContent="불러오는 중...";
  try{
-  const {data:rooms,error}=await db.from("chat_rooms")
-   .select("*").order("created_at",{ascending:false});
-
+  const {data:rooms,error}=await db.from("chat_rooms").select("*").order("created_at",{ascending:false});
   if(error)throw error;
-
-  const myRooms=rooms.filter(r=>r.user1_id===currentUser.id||r.user2_id===currentUser.id);
+  const mine=rooms.filter(r=>r.user1_id===currentUser.id||r.user2_id===currentUser.id);
   area.innerHTML="";
+  if(!mine.length){area.textContent="아직 채팅방이 없어.";return}
 
-  if(!myRooms.length){
-   area.textContent="아직 참여 중인 채팅방이 없어.";
-   return;
+  const ids=[...new Set(mine.map(r=>r.user1_id===currentUser.id?r.user2_id:r.user1_id))];
+  const names={};
+  if(ids.length){
+   const {data:profiles,error:pe}=await db.from("profiles").select("id,username").in("id",ids);
+   if(pe)throw pe;
+   profiles.forEach(p=>names[p.id]=p.username);
   }
 
-  const otherIds=[...new Set(myRooms.map(r=>r.user1_id===currentUser.id?r.user2_id:r.user1_id))];
-  const profileMap={};
-
-  if(otherIds.length){
-   const {data:profiles,error:profileError}=await db.from("profiles")
-    .select("id,username").in("id",otherIds);
-
-   if(profileError)throw profileError;
-   profiles.forEach(p=>profileMap[p.id]=p.username);
-  }
-
-  myRooms.forEach(room=>{
-   const otherId=room.user1_id===currentUser.id?room.user2_id:room.user1_id;
-
+  mine.forEach(room=>{
+   const other=room.user1_id===currentUser.id?room.user2_id:room.user1_id;
    const card=document.createElement("div");
    card.className="room-card";
-   card.tabIndex=0;
-   card.setAttribute("role","button");
-
-   const name=document.createElement("h3");
-   name.textContent=profileMap[otherId]||"알 수 없는 유저";
-
-   const hint=document.createElement("p");
-   hint.textContent="대화방 열기 →";
-
-   card.append(name,hint);
-   card.onclick=()=>openChatRoom(room,otherId);
-
-   card.onkeydown=e=>{
-    if(e.key==="Enter"||e.key===" "){
-     e.preventDefault();
-     openChatRoom(room,otherId);
-    }
-   };
-
+   const h=document.createElement("h3");
+   h.textContent=names[other]||"알 수 없는 유저";
+   const p=document.createElement("p");
+   p.textContent="대화방 열기 →";
+   card.append(h,p);
+   card.onclick=()=>openChatRoom(room,other);
    area.append(card);
   });
-
- }catch(error){
-  console.error(error);
-  area.textContent="채팅방 오류: "+error.message;
- }
+ }catch(e){area.textContent="채팅방 오류: "+e.message}
 }
 
-async function openChatRoom(room,otherUserId){
+async function openChatRoom(room,otherId){
  currentRoom=room;
- currentRoomPartner=otherUserId;
-
- const {data:partner,error}=await db.from("profiles")
-  .select("username").eq("id",otherUserId).single();
-
- if(error){
-  alert("상대방 프로필을 불러오지 못했어: "+error.message);
-  return;
- }
-
- document.getElementById("chatTitle").textContent=partner.username||"익명";
- document.getElementById("messages").hidden=true;
- document.getElementById("chatSection").hidden=false;
- document.getElementById("chatSection").scrollIntoView({behavior:"smooth",block:"start"});
-
+ const {data:partner,error}=await db.from("profiles").select("username").eq("id",otherId).single();
+ if(error){alert(error.message);return}
+ chatTitle.textContent=partner.username||"익명";
+ messages.hidden=true;
+ chatSection.hidden=false;
+ chatSection.scrollIntoView({behavior:"smooth"});
  await loadMessages();
-
  if(messageRefreshTimer)clearInterval(messageRefreshTimer);
- messageRefreshTimer=setInterval(()=>{
-  if(currentRoom&&!isLoadingMessages)loadMessages();
- },4000);
+ messageRefreshTimer=setInterval(loadMessages,4000);
 }
 
 function closeChat(){
- if(messageRefreshTimer){
-  clearInterval(messageRefreshTimer);
-  messageRefreshTimer=null;
- }
-
+ if(messageRefreshTimer)clearInterval(messageRefreshTimer);
+ messageRefreshTimer=null;
  currentRoom=null;
- currentRoomPartner=null;
-
- document.getElementById("chatSection").hidden=true;
- document.getElementById("messages").hidden=false;
-
+ chatSection.hidden=true;
+ messages.hidden=false;
  loadChatRooms();
- document.getElementById("messages").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 async function loadMessages(){
  if(!currentRoom||isLoadingMessages)return;
-
  isLoadingMessages=true;
-
  try{
-  const {data:messages,error}=await db.from("messages")
-   .select("*").eq("room_id",currentRoom.id)
-   .order("created_at",{ascending:true});
-
+  const {data,error}=await db.from("messages").select("*")
+   .eq("room_id",currentRoom.id).order("created_at",{ascending:true});
   if(error)throw error;
 
   const area=document.getElementById("chatMessages");
-  const wasNearBottom=area.scrollHeight-area.scrollTop-area.clientHeight<100;
-
-  const userIds=[...new Set(messages.map(m=>m.sender_id))];
-  const profileMap={};
-
-  if(userIds.length){
-   const {data:profiles,error:profileError}=await db.from("profiles")
-    .select("id,username").in("id",userIds);
-
-   if(profileError)throw profileError;
-   profiles.forEach(p=>profileMap[p.id]=p.username);
+  const nearBottom=area.scrollHeight-area.scrollTop-area.clientHeight<100;
+  const ids=[...new Set(data.map(m=>m.sender_id))];
+  const names={};
+  if(ids.length){
+   const {data:profiles,error:pe}=await db.from("profiles").select("id,username").in("id",ids);
+   if(pe)throw pe;
+   profiles.forEach(p=>names[p.id]=p.username);
   }
-
   area.innerHTML="";
+  if(!data.length)area.textContent="첫 메시지를 보내 봐!";
 
-  if(!messages.length){
-   const empty=document.createElement("div");
-   empty.className="notice";
-   empty.textContent="첫 메시지를 보내 봐!";
-   area.append(empty);
-  }
-
-  messages.forEach(message=>{
+  data.forEach(m=>{
    const bubble=document.createElement("div");
-   bubble.className="message";
-
-   if(message.sender_id===currentUser.id)bubble.classList.add("mine");
-
+   bubble.className="message"+(m.sender_id===currentUser.id?" mine":"");
    const name=document.createElement("div");
    name.className="message-name";
-   name.textContent=message.sender_id===currentUser.id?"나":profileMap[message.sender_id]||"익명";
-
+   name.textContent=m.sender_id===currentUser.id?"나":names[m.sender_id]||"익명";
    const content=document.createElement("div");
    content.className="message-content";
-   content.textContent=message.content;
-
+   content.textContent=m.content;
    const time=document.createElement("div");
    time.className="message-time";
-   time.textContent=new Date(message.created_at).toLocaleString("ko-KR",{
-    hour:"2-digit",minute:"2-digit"
-   });
-
+   time.textContent=new Date(m.created_at).toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});
    bubble.append(name,content,time);
    area.append(bubble);
   });
-
-  if(wasNearBottom||messages.length<=1)area.scrollTop=area.scrollHeight;
-
- }catch(error){
-  console.error(error);
-  document.getElementById("chatMessages").textContent="메시지를 불러오지 못했어: "+error.message;
- }finally{
-  isLoadingMessages=false;
- }
+  if(nearBottom)area.scrollTop=area.scrollHeight;
+ }catch(e){
+  console.error(e);
+  chatMessages.textContent="메시지 오류: "+e.message;
+ }finally{isLoadingMessages=false}
 }
 
 async function sendMessage(){
- if(!currentUser||!currentRoom)return;
-
+ if(!currentRoom)return;
  const input=document.getElementById("messageInput");
- const button=document.getElementById("sendMessageButton");
  const content=input.value.trim();
-
  if(!content)return;
-
- button.disabled=true;
-
+ sendMessageButton.disabled=true;
  try{
   const {error}=await db.from("messages").insert({
-   room_id:currentRoom.id,
-   sender_id:currentUser.id,
-   content
+   room_id:currentRoom.id,sender_id:currentUser.id,content
   });
-
   if(error)throw error;
-
   input.value="";
   await loadMessages();
-
- }catch(error){
-  console.error(error);
-  alert("메시지 전송 실패: "+error.message);
- }finally{
-  button.disabled=false;
-  input.focus();
- }
+ }catch(e){alert("전송 실패: "+e.message)}
+ finally{sendMessageButton.disabled=false;input.focus()}
 }
 
 // ========================
-// 게시판 및 검색
+// 알림
 // ========================
 
-async function loadPosts(){
- setStatus("게시글을 불러오는 중...");
-
- const {data:posts,error:postError}=await db.from("posts")
-  .select("*").order("created_at",{ascending:false});
-
- if(postError)throw postError;
-
- const {data:comments,error:commentError}=await db.from("comments")
-  .select("*").order("created_at",{ascending:true});
-
- if(commentError)throw commentError;
-
- const {data:replies,error:replyError}=await db.from("replies")
-  .select("*").order("created_at",{ascending:true});
-
- if(replyError)throw replyError;
-
- const userIds=[...new Set([
-  ...posts.map(p=>p.user_id),
-  ...comments.map(c=>c.user_id),
-  ...replies.map(r=>r.user_id)
- ])];
-
- const profileMap={};
-
- if(userIds.length){
-  const {data:profiles,error:profileError}=await db.from("profiles")
-   .select("id,username").in("id",userIds);
-
-  if(profileError)throw profileError;
-  profiles.forEach(p=>profileMap[p.id]=p.username);
- }
-
- postList=posts.map(post=>({
-  ...post,
-  nickname:profileMap[post.user_id]||"익명",
-  comments:comments.filter(c=>c.post_id===post.id).map(comment=>({
-   ...comment,
-   nickname:profileMap[comment.user_id]||"익명",
-   replies:replies.filter(r=>r.comment_id===comment.id).map(reply=>({
-    ...reply,
-    nickname:profileMap[reply.user_id]||"익명"
-   }))
-  }))
- }));
-
- filterPosts();
- setStatus("익명으로 접속했어!");
-}
-
-async function writePost(){
+async function loadNotifications(){
  if(!currentUser)return;
-
- const nickname=document.getElementById("nickname").value.trim();
- const content=document.getElementById("content").value.trim();
-
- if(!content){
-  alert("내용을 입력해 줘!");
-  return;
- }
-
+ const area=document.getElementById("notificationList");
  try{
-  if(nickname){
-   const {error:nameError}=await db.from("profiles")
-    .update({username:nickname}).eq("id",currentUser.id);
-
-   if(nameError)throw nameError;
-  }
-
-  const {error}=await db.from("posts").insert({
-   user_id:currentUser.id,
-   content
-  });
-
+  const {data,error}=await db.from("notifications").select("*")
+   .eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
   if(error)throw error;
 
-  document.getElementById("content").value="";
-  await loadPosts();
-
- }catch(error){
-  alert("게시글 작성 실패: "+error.message);
- }
-}
-
-async function addComment(postId,inputId){
- const input=document.getElementById(inputId);
- const content=input.value.trim();
-
- if(!content||!currentUser)return;
-
- try{
-  const {error}=await db.from("comments").insert({
-   post_id:postId,
-   user_id:currentUser.id,
-   content
-  });
-
-  if(error)throw error;
-  await loadPosts();
-
- }catch(error){
-  alert("댓글 작성 실패: "+error.message);
- }
-}
-
-async function addReply(commentId,inputId){
- const input=document.getElementById(inputId);
- const content=input.value.trim();
-
- if(!content||!currentUser)return;
-
- try{
-  const {error}=await db.from("replies").insert({
-   comment_id:commentId,
-   user_id:currentUser.id,
-   content
-  });
-
-  if(error)throw error;
-  await loadPosts();
-
- }catch(error){
-  alert("답글 작성 실패: "+error.message);
- }
-}
-
-function filterPosts(){
- const searchInput=document.getElementById("postSearch");
- const keyword=searchInput.value.trim().toLocaleLowerCase();
-
- const filtered=postList.filter(post=>{
-  const content=(post.content||"").toLocaleLowerCase();
-  const nickname=(post.nickname||"").toLocaleLowerCase();
-  return content.includes(keyword)||nickname.includes(keyword);
- });
-
- showPosts(filtered);
-
- document.getElementById("searchCount").textContent=keyword
-  ?`검색 결과 ${filtered.length}개`
-  :`전체 게시글 ${postList.length}개`;
-}
-
-function clearPostSearch(){
- document.getElementById("postSearch").value="";
- filterPosts();
-}
-
-function showPosts(postsToShow=postList){
- const area=document.getElementById("posts");
- area.innerHTML="";
-
- if(!postsToShow.length){
-  const empty=document.createElement("div");
-  empty.className="notice";
-  empty.textContent=postList.length
-   ?"검색 결과가 없어. 다른 검색어를 입력해 봐!"
-   :"아직 게시글이 없습니다.";
-  area.append(empty);
-  return;
- }
-
- postsToShow.forEach(post=>{
-  const card=document.createElement("div");
-  card.className="post";
-  card.id="post-"+post.id;
-
-  const postHeader=document.createElement("div");
-  postHeader.className="post-header";
-
-  const title=document.createElement("strong");
-  title.className="post-name";
-  title.textContent="익명 · "+post.nickname;
-
-  const time=document.createElement("span");
-  time.className="post-time";
-  time.textContent=formatRelativeTime(post.created_at);
-  time.title=formatTime(post.created_at);
-
-  postHeader.append(title,time);
-
-  const content=document.createElement("p");
-  content.textContent=post.content;
-
-  card.append(postHeader,content);
-
-  // 게시글 작성자에게 채팅 신청하기
-  if(post.user_id!==currentUser.id){
-   const actions=document.createElement("div");
-   actions.className="post-actions";
-
-   const chatButton=document.createElement("button");
-   chatButton.className="chat-request-button";
-   chatButton.textContent="💬 작성자에게 대화 신청";
-   chatButton.onclick=()=>requestChatTo({
-    id:post.user_id,
-    username:post.nickname
-   });
-
-   actions.append(chatButton);
-   card.append(actions);
+  const ids=[...new Set(data.map(n=>n.actor_id).filter(Boolean))];
+  const names={};
+  if(ids.length){
+   const {data:profiles,error:pe}=await db.from("profiles").select("id,username").in("id",ids);
+   if(pe)throw pe;
+   profiles.forEach(p=>names[p.id]=p.username);
   }
 
-  const commentTitle=document.createElement("h4");
-  commentTitle.textContent="댓글";
-  card.append(commentTitle);
+  area.innerHTML="";
+  if(!data.length)area.textContent="아직 알림이 없어.";
 
-  const commentInput=document.createElement("input");
-  commentInput.id="comment-"+post.id;
-  commentInput.placeholder="댓글을 입력해 주세요.";
-  commentInput.maxLength=500;
-
-  const commentButton=document.createElement("button");
-  commentButton.textContent="댓글 작성";
-  commentButton.onclick=()=>addComment(post.id,commentInput.id);
-
-  card.append(commentInput,commentButton);
-
-  post.comments.forEach(comment=>{
-   const commentBox=document.createElement("div");
-   commentBox.className="comment";
-
-   const commentText=document.createElement("p");
-   commentText.textContent="익명 · "+comment.nickname+": "+comment.content;
-   commentBox.append(commentText);
-
-   const replyInput=document.createElement("input");
-   replyInput.id="reply-"+comment.id;
-   replyInput.placeholder="답글을 입력해 주세요.";
-   replyInput.maxLength=500;
-
-   const replyButton=document.createElement("button");
-   replyButton.textContent="답글 작성";
-   replyButton.onclick=()=>addReply(comment.id,replyInput.id);
-
-   commentBox.append(replyInput,replyButton);
-
-   comment.replies.forEach(reply=>{
-    const replyText=document.createElement("div");
-    replyText.className="reply";
-    replyText.textContent="↳ 익명 · "+reply.nickname+": "+reply.content;
-    commentBox.append(replyText);
-   });
-
-   card.append(commentBox);
+  data.forEach(n=>{
+   const card=document.createElement("div");
+   card.className="notification-card"+(!n.is_read?" unread":"");
+   const actor=names[n.actor_id]||"누군가";
+   const title=document.createElement("strong");
+   title.textContent=n.type==="chat_request"?actor+"님이 채팅을 신청했어!":
+    n.type==="comment"?actor+"님이 게시글에 댓글을 남겼어.":
+    n.type==="reply"?actor+"님이 답글을 남겼어.":"새 알림";
+   const time=document.createElement("div");
+   time.className="notification-time";
+   time.textContent=formatTime(n.created_at);
+   card.append(title,time);
+   if(!n.is_read){
+    const unread=document.createElement("p");
+    unread.className="unread-label";
+    unread.textContent="● 읽지 않음";
+    card.append(unread);
+   }
+   card.onclick=()=>openNotification(n);
+   area.append(card);
   });
-
-  area.append(card);
- });
+  updateUnread(data);
+ }catch(e){area.textContent="알림 오류: "+e.message}
 }
 
-function refreshPostTimes(){
- document.querySelectorAll("#posts .post").forEach(card=>{
-  const postId=card.id.replace("post-","");
-  const post=postList.find(p=>String(p.id)===postId);
-  if(!post)return;
+function updateUnread(data){
+ const count=data.filter(n=>!n.is_read).length;
+ unreadCount.textContent=count;
+ unreadBadge.textContent=count?"("+count+")":"";
+}
 
-  const time=card.querySelector(".post-time");
-  if(time){
-   time.textContent=formatRelativeTime(post.created_at);
-   time.title=formatTime(post.created_at);
+async function markAllNotificationsRead(){
+ const {error}=await db.from("notifications").update({is_read:true})
+  .eq("user_id",currentUser.id).eq("is_read",false);
+ if(error){alert(error.message);return}
+ await loadNotifications();
+}
+
+async function openNotification(n){
+ if(!n.is_read){
+  const {error}=await db.from("notifications").update({is_read:true})
+   .eq("id",n.id).eq("user_id",currentUser.id);
+  if(error){alert(error.message);return}
+ }
+ await loadNotifications();
+ if(n.type==="chat_request"){
+  await loadChatRequests();
+  messages.scrollIntoView({behavior:"smooth"});
+ }else if(n.post_id){
+  const post=document.getElementById("post-"+n.post_id);
+  if(post)post.scrollIntoView({behavior:"smooth",block:"center"});
+  else board.scrollIntoView({behavior:"smooth"});
+ }else board.scrollIntoView({behavior:"smooth"});
+}
+
+async function checkNewNotifications(){
+ if(!currentUser)return;
+ try{
+  const {data,error}=await db.from("notifications").select("id,type,actor_id")
+   .eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+  if(error)throw error;
+  if(!notificationInitialized){
+   data.forEach(n=>notificationKnownIds.add(n.id));
+   notificationInitialized=true;
+   return;
   }
- });
+  const fresh=data.filter(n=>!notificationKnownIds.has(n.id));
+  data.forEach(n=>notificationKnownIds.add(n.id));
+  if(fresh.length){
+   const n=fresh[0];
+   const {data:actor}=n.actor_id
+    ?await db.from("profiles").select("username").eq("id",n.actor_id).maybeSingle()
+    :{data:null};
+   const name=actor?.username||"누군가";
+   showToast(n.type==="chat_request"?name+"님이 채팅을 신청했어!":
+    n.type==="comment"?name+"님이 댓글을 남겼어!":
+    name+"님이 답글을 남겼어!");
+   await loadNotifications();
+   await loadChatRequests();
+  }
+ }catch(e){console.error(e)}
+}
+
+function startNotificationPolling(){
+ loadNotifications();
+ checkNewNotifications();
+ if(notificationTimer)clearInterval(notificationTimer);
+ notificationTimer=setInterval(checkNewNotifications,15000);
 }
 
 // ========================
-// 로그인 및 시작
+// 시작
 // ========================
 
-async function startAnonymousLogin(){
+async function start(){
  try{
-  const {data:sessionData,error:sessionError}=await db.auth.getSession();
-  if(sessionError)throw sessionError;
+  const {data:session,error:se}=await db.auth.getSession();
+  if(se)throw se;
 
-  if(sessionData.session){
-   currentUser=sessionData.session.user;
-  }else{
+  if(session.session)currentUser=session.session.user;
+  else{
    const {data,error}=await db.auth.signInAnonymously();
    if(error)throw error;
    currentUser=data.user;
@@ -1213,22 +896,25 @@ async function startAnonymousLogin(){
   await loadChatRooms();
   await loadNotifications();
 
-  document.getElementById("writeButton").disabled=false;
-  document.getElementById("saveProfileButton").disabled=false;
+  writeButton.disabled=false;
+  saveProfileButton.disabled=false;
 
   setStatus("익명으로 접속했어!");
+  startPresence();
   startNotificationPolling();
-
- }catch(error){
-  console.error(error);
-  setStatus("연결 실패: "+error.message);
-  alert("Supabase 연결 오류: "+error.message);
+ }catch(e){
+  console.error(e);
+  setStatus("연결 실패: "+e.message);
+  alert("Supabase 연결 오류: "+e.message);
  }
 }
 
 showPosts();
-startAnonymousLogin();
+start();
 setInterval(refreshPostTimes,60000);
+
+// 페이지가 닫히면 브라우저가 Presence 연결을 종료함.
+// 네트워크가 끊긴 경우에도 Supabase가 일정 시간 후 정리함.
 </script>
 </body>
 </html>
