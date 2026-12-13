@@ -1,0 +1,16 @@
+{
+  "name": "좀비고 트친소",
+  "short_name": "좀비고 트친소",
+  "start_url": "/zombie-high-school/",
+  "scope": "/zombie-high-school/",
+  "display": "standalone",
+  "background_color": "#fff4fa",
+  "theme_color": "#ffb8d2",
+  "icons": [
+    {
+      "src": "/zombie-high-school/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
