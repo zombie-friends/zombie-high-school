@@ -29,6 +29,8 @@ button:hover{background:#ccc}
 button:disabled{opacity:.5;cursor:not-allowed}
 .post p{white-space:pre-wrap;line-height:1.7;color:#ddd}
 .post-name{color:white;font-size:15px}
+.post-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.post-time{font-size:12px;color:#888;white-space:nowrap}
 .comment{background:#202020;border:1px solid #383838;padding:12px;margin-top:10px;border-radius:6px}
 .comment p{font-size:14px}
 .reply{margin:10px 0 0 15px;border-left:2px solid #aaa;padding:8px 12px;color:#bbb;font-size:13px}
@@ -189,7 +191,6 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null;
 let postList=[];
-let selectedProfile=null;
 let currentRoom=null;
 let currentRoomPartner=null;
 let messageRefreshTimer=null;
@@ -213,6 +214,31 @@ function showRequestNotice(message){
 function formatTime(date){
  return new Date(date).toLocaleString("ko-KR",{
   month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"
+ });
+}
+
+// 게시글 작성 시간 표시
+function formatRelativeTime(date){
+ const now=Date.now();
+ const past=new Date(date).getTime();
+
+ if(!Number.isFinite(past))return "";
+
+ const diff=Math.max(0,now-past);
+ const seconds=Math.floor(diff/1000);
+ const minutes=Math.floor(seconds/60);
+ const hours=Math.floor(minutes/60);
+ const days=Math.floor(hours/24);
+
+ if(seconds<60)return "방금 전";
+ if(minutes<60)return minutes+"분 전";
+ if(hours<24)return hours+"시간 전";
+ if(days<7)return days+"일 전";
+
+ return new Date(date).toLocaleDateString("ko-KR",{
+  year:"numeric",
+  month:"2-digit",
+  day:"2-digit"
  });
 }
 
@@ -1093,14 +1119,25 @@ function showPosts(postsToShow=postList){
   card.className="post";
   card.id="post-"+post.id;
 
+  // 게시글 제목과 작성 시간
+  const postHeader=document.createElement("div");
+  postHeader.className="post-header";
+
   const title=document.createElement("strong");
   title.className="post-name";
   title.textContent="익명 · "+post.nickname;
 
+  const time=document.createElement("span");
+  time.className="post-time";
+  time.textContent=formatRelativeTime(post.created_at);
+  time.title=formatTime(post.created_at);
+
+  postHeader.append(title,time);
+
   const content=document.createElement("p");
   content.textContent=post.content;
 
-  card.append(title,content);
+  card.append(postHeader,content);
 
   const commentTitle=document.createElement("h4");
   commentTitle.textContent="댓글";
@@ -1150,6 +1187,22 @@ function showPosts(postsToShow=postList){
  });
 }
 
+// 게시글 작성 시간 1분마다 자동 갱신
+function refreshPostTimes(){
+ document.querySelectorAll("#posts .post").forEach(card=>{
+  const postId=card.id.replace("post-","");
+  const post=postList.find(p=>String(p.id)===postId);
+
+  if(!post)return;
+
+  const time=card.querySelector(".post-time");
+  if(time){
+   time.textContent=formatRelativeTime(post.created_at);
+   time.title=formatTime(post.created_at);
+  }
+ });
+}
+
 // ========================
 // 로그인 및 시작
 // ========================
@@ -1189,6 +1242,9 @@ async function startAnonymousLogin(){
 
 showPosts();
 startAnonymousLogin();
+
+// 1분마다 게시글 시간 표시 갱신
+setInterval(refreshPostTimes,60000);
 </script>
 </body>
 </html>
